@@ -18,7 +18,7 @@ Do not paste your API key, an access token, or a refresh token into an issue. If
 
 ## Request a tool
 
-LinkedIn Ads currently exposes 25 tools here. If the operation you need is missing, open an issue titled `Tool request: <what it does>` or email support@paidsync.ai.
+LinkedIn Ads currently exposes 34 tools here. If the operation you need is missing, open an issue titled `Tool request: <what it does>` or email support@paidsync.ai.
 
 Include:
 

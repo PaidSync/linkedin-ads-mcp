@@ -1,60 +1,53 @@
 # Claude Code setup
 
-PaidSync is a hosted MCP server, so there is nothing to clone, build, or run locally. You add one remote URL.
+PaidSync is a hosted remote MCP server. There is nothing to install and no key to paste.
 
-## 1. Get an API key
-
-Create a free account at https://paidsync.ai/signup?plan=free, open https://paidsync.ai/dashboard, and copy your MCP URL. It looks like this.
-
-```
-https://mcp.paidsync.ai/mcp?key=YOUR_API_KEY
-```
-
-## 2. Add the server
+## 1. Add the server
 
 ```bash
-claude mcp add --transport http paidsync "https://mcp.paidsync.ai/mcp?key=YOUR_API_KEY"
+claude mcp add --transport http paidsync https://mcp.paidsync.ai/mcp
 ```
 
-Keep the quotes. In zsh the `?` in the URL is a glob character and an unquoted URL fails with "no matches found".
+That registers the server for the current project. Add `--scope user` to make it available in every project.
 
-Add it for every project on this machine instead of just the current one.
+## 2. Sign in
 
-```bash
-claude mcp add --transport http --scope user paidsync "https://mcp.paidsync.ai/mcp?key=YOUR_API_KEY"
-```
+Start a session, type `/mcp`, pick `paidsync` and sign in with your PaidSync login in the browser window that opens. Claude Code stores the OAuth token for you. New to PaidSync? Continue with Google creates the account; for email and password, sign up at [paidsync.ai/signup](https://paidsync.ai/signup) first.
 
-## 3. Verify it connected
+## 3. Check it
 
 ```bash
 claude mcp list
 ```
 
-You want to see `paidsync` with a connected status. Inside a Claude Code session, `/mcp` shows the same thing plus the tools the server exposed.
-
-Then make the first real call and confirm LinkedIn is actually connected, not just the server.
+Then, inside a session:
 
 ```
-paidsync_context({ include_tools: ['linkedin_ads'] })
+List my LinkedIn ad accounts and show last 30 days spend by campaign.
 ```
 
-That returns your active account, the connected platforms, and the live LinkedIn tool catalog. Run any tool from it through `paidsync_exec`.
+## 4. Connect LinkedIn Ads
+
+If the assistant finds no LinkedIn Ads account, the MCP link works but the ad account is not connected yet. Ask:
 
 ```
-paidsync_exec({ tool: 'get_linkedin_performance', args: { date_range: 'last_30_days' } })
+Connect my LinkedIn Ads
 ```
 
-If `paidsync_context` returns LinkedIn as not connected, connect it once via OAuth at https://paidsync.ai/dashboard, or ask your assistant to run `connect_linkedin_ads` and follow the link it returns.
+Open the link it returns and sign in on the platform's own screen.
 
-## 4. Remove it
+## Headless runs
+
+For runs where nobody can sign in, send a PaidSync API key in a header, never in the URL, where it would end up in logs:
 
 ```bash
-claude mcp remove paidsync
+claude mcp add --transport http paidsync https://mcp.paidsync.ai/mcp --header "Authorization: Bearer $PAIDSYNC_API_KEY"
 ```
+
+Applying a change to Google Ads still requires the OAuth sign-in. On other platforms a key can apply changes too, so treat it like a password and prefer OAuth.
 
 ## Troubleshooting
 
-- **No tools listed.** The key in the URL is wrong or expired. Copy it again from https://paidsync.ai/dashboard.
-- **Tools listed but LinkedIn missing.** The server is connected, the LinkedIn account is not. Run `connect_linkedin_ads`.
-- **Writes do nothing.** They are approval gated by design. Every write comes back as a proposal you confirm in chat before it applies.
-- **Out of tasks.** The free plan is 15 tasks a month. Plans are at https://paidsync.ai/pricing.
+- **`paidsync` missing from `claude mcp list`.** The add command ran in another directory with local scope. Run it again with `--scope user`.
+- **Only a few tools listed.** Expected. PaidSync lists a starter set. `paidsync_context` returns the full grouped catalog and `paidsync_tool_detail` gives a tool's exact arguments.
+- **Sign-in loop or 401.** Type `/mcp`, pick `paidsync` and sign in again.

@@ -1,124 +1,161 @@
-# LinkedIn Ads MCP
+# LinkedIn Ads MCP server (hosted)
 
-A Model Context Protocol (MCP) server that lets AI assistants (Claude, ChatGPT, Gemini, Cursor, Perplexity, or any MCP client) run LinkedIn Ads end to end. 34 typed tools with full write access, approval-gated writes, and 13 more ad and measurement platforms in the same session.
+Connect LinkedIn Campaign Manager to Claude, ChatGPT, Cursor, Codex or any MCP client, and let the assistant read your results and make the changes you approve.
+This repo documents PaidSync's hosted LinkedIn Ads MCP server: 34 LinkedIn tools (15 read, 17 write) on one address, `https://mcp.paidsync.ai/mcp`, with no LinkedIn developer app and nothing to host.
 
-**Hosted at [paidsync.ai](https://paidsync.ai). Free plan: 100 tasks a month, no card required.**
+## Quickstart
 
-[![MCP](https://img.shields.io/badge/MCP-server-black?logo=anthropic&logoColor=white)](https://modelcontextprotocol.io)
-[![Hosted](https://img.shields.io/badge/hosted-paidsync.ai-0077B6)](https://paidsync.ai/linkedin-ads-mcp)
-[![Free plan](https://img.shields.io/badge/free%20plan-100%20tasks%2Fmo-7CB518)](https://paidsync.ai/signup?plan=free)
-[![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
+The server address is the same for every client.
 
-## What this is
+```
+https://mcp.paidsync.ai/mcp
+```
 
-PaidSync's LinkedIn Ads MCP surface, exposed to any AI assistant that speaks the Model Context Protocol. The full product page lives at [paidsync.ai/linkedin-ads-mcp](https://paidsync.ai/linkedin-ads-mcp). This repository is the developer entry point.
+There is no API key in the address and nothing to install or host. Each client signs you in to PaidSync with OAuth the first time it calls the server. New to PaidSync? Signing in with Google creates the account; for email and password, sign up at [paidsync.ai/signup](https://paidsync.ai/signup) first.
 
-Three properties of this LinkedIn Ads MCP surface:
+### Claude (claude.ai and Claude Desktop)
 
-1. **34 LinkedIn tools with full write access.** Campaign group and campaign lifecycle, ad and creative management including `list_linkedin_creatives_with_media`, targeting patches on live campaigns (job function, seniority, industry, company size, member skills), conversion tracking creation, and performance breakdowns by campaign, creative, geography, job function, company size, and member age range.
-2. **Every write is approval-gated.** Nothing reaches a live LinkedIn account until you approve the exact proposal in chat. Destructive writes need a second confirmation, most mutations have a dry-run preview, and sessions are revocable.
-3. **13 more platforms in the same session.** Google Ads (158 tools), Microsoft Ads (156), Meta Ads (92), GTM (39), ChatGPT Ads (28), GA4 (26), TikTok Ads (24), Merchant Center (16), Snapchat Ads (15), Pinterest Ads (14), Reddit Ads (14), X Ads (14), Search Console (6). 630+ tools across 14 platforms in total. For B2B teams running LinkedIn alongside Google Ads and GA4, cross-platform attribution lands in one conversation.
+1. Open [PaidSync in the Claude connector directory](https://claude.ai/directory/connectors/paidsync-mcpp) and click Connect. Or open Customize, then Connectors, click `+`, search `PaidSync` and click Connect.
+2. Sign in to PaidSync and press Approve.
+3. On a client with no directory, add a custom connector with the server address above instead. On a Team or Enterprise plan, an Owner adds it first under Organization settings, then Connectors.
 
-## Getting started (hosted, recommended)
+### ChatGPT
 
-### Claude Desktop
+1. Open the [PaidSync listing in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6a2da571f8f88191a20309aa4d11fdfc), or open Plugins in the ChatGPT sidebar and search `PaidSync`. The developer is Advanced Technology Labs LLC, the company that operates PaidSync.
+2. Click Install plugin and sign in with your PaidSync login.
+3. If your workspace does not show the directory, turn on Developer mode in ChatGPT settings, add a remote MCP server with the address above and choose OAuth.
+
+In ChatGPT, PaidSync reports on LinkedIn. LinkedIn changes run from Claude and the other MCP clients.
+
+### Claude Code
+
+```bash
+claude mcp add --transport http paidsync https://mcp.paidsync.ai/mcp
+```
+
+Then type `/mcp` inside a session, pick `paidsync` and sign in. Add `--scope user` to make it available in every project. To share it with a team, commit a `.mcp.json` at the repo root:
 
 ```json
 {
   "mcpServers": {
-    "paidsync": {
-      "url": "https://mcp.paidsync.ai/mcp"
-    }
+    "paidsync": { "type": "http", "url": "https://mcp.paidsync.ai/mcp" }
   }
 }
 ```
 
-No API key is needed: sign in when your client asks. Start free at [paidsync.ai/signup](https://paidsync.ai/signup?plan=free).
+### Cursor
 
-### claude.ai (web), ChatGPT, Gemini, Cursor, Windsurf, Perplexity
+Add this to `.cursor/mcp.json` in your project, or `~/.cursor/mcp.json` for every project:
 
-Setup guides:
-- [Connect LinkedIn Ads to Claude](https://paidsync.ai/blog/connect-linkedin-ads-to-claude)
-- [Connect LinkedIn Ads to ChatGPT](https://paidsync.ai/blog/connect-linkedin-ads-to-chatgpt)
-- [Connect LinkedIn Ads to Gemini](https://paidsync.ai/blog/connect-linkedin-ads-to-gemini)
-- [Connect LinkedIn Ads to Perplexity](https://paidsync.ai/blog/connect-linkedin-ads-to-perplexity)
-- [Connect LinkedIn Ads to Copilot](https://paidsync.ai/blog/connect-linkedin-ads-to-copilot)
-
-## First call
-
-```
-paidsync_context({ include_tools: ['linkedin_ads'] })
-paidsync_exec({ tool: 'get_linkedin_performance', args: { date_range: 'last_30_days' } })
+```json
+{
+  "mcpServers": {
+    "paidsync": { "url": "https://mcp.paidsync.ai/mcp" }
+  }
+}
 ```
 
-## Examples
+Open Cursor Settings, then MCP, and sign in when Cursor asks. Windsurf takes the same entry with `serverUrl` in `~/.codeium/windsurf/mcp_config.json`.
 
-Runnable configs and copy-paste prompts live in [`examples/`](./examples).
+### Codex
 
-| File | What it is |
-|---|---|
-| [`examples/claude_desktop_config.json`](./examples/claude_desktop_config.json) | Claude Desktop config block |
-| [`examples/claude_code.md`](./examples/claude_code.md) | The `claude mcp add` command and how to verify it connected |
-| [`examples/cursor_mcp.json`](./examples/cursor_mcp.json) | Cursor `.cursor/mcp.json` |
-| [`examples/windsurf_mcp_config.json`](./examples/windsurf_mcp_config.json) | Windsurf `mcp_config.json` |
-| [`examples/prompts.md`](./examples/prompts.md) | 15 LinkedIn Ads prompts mapped to the tools below |
+```bash
+codex mcp add paidsync --url https://mcp.paidsync.ai/mcp
+codex mcp login paidsync
+```
 
-Installing this as an AI agent, read [llms-install.md](./llms-install.md). Filing a bug or a tool request, read [CONTRIBUTING.md](./CONTRIBUTING.md).
+The login opens a browser window for your PaidSync sign-in. The entry lands in `~/.codex/config.toml`, which the Codex CLI, the IDE extension and Codex in the ChatGPT desktop app all read. To have Codex ask before any PaidSync tool that is not read-only, add the last line below to the entry:
 
-## Tools by category
+```toml
+[mcp_servers.paidsync]
+url = "https://mcp.paidsync.ai/mcp"
+default_tools_approval_mode = "writes"
+```
 
-| Category | Named tools |
-|---|---|
-| Account and identity | `connect_linkedin_ads`, `list_linkedin_ad_accounts`, `set_linkedin_ad_account` |
-| Campaign groups | `list_linkedin_campaign_groups`, `create_linkedin_campaign_group`, `update_linkedin_campaign_group` |
-| Campaigns | `list_linkedin_campaigns`, `create_linkedin_campaign`, `update_linkedin_campaign`, `pause_linkedin_campaign`, `enable_linkedin_campaign` |
-| Ads and creatives | `create_linkedin_ad`, `list_linkedin_creatives`, `create_linkedin_creative`, `update_linkedin_creative`, `list_linkedin_creatives_with_media` |
-| Audience and targeting | `get_linkedin_campaign_targeting`, `update_linkedin_campaign_targeting` |
-| Conversions | `list_linkedin_conversions`, `create_linkedin_conversion` |
-| Performance reporting | `get_linkedin_performance`, `get_linkedin_performance_by_dimension` |
+### Then connect your ad account
 
-Full live catalog at `paidsync_context({ include_tools: ['linkedin_ads'] })`.
+In any chat, ask "Connect my LinkedIn Ads". The assistant replies with a link to the platform's own sign-in screen, so PaidSync never sees that password. You can also connect from the PaidSync dashboard; both routes use the same PaidSync login.
 
-## Pricing
+Ready-made config files are in [`examples/`](./examples).
 
-| Plan | Price | Tasks | Notes |
-|---|---|---|---|
-| Free | $0/mo | 100 | No card required, all 14 platforms |
-| Pro | From $99/mo | 1,000 to 6,000 | 1 seat, solo operators and small teams |
-| Team | From $249/mo | 10,000 shared | Entry tier is up to 20 seats, larger tiers on paidsync.ai/pricing |
-| Done For You | Custom | Managed | PaidSync runs the accounts |
+## Five prompts to try
 
-## Safety model
+1. "Show LinkedIn spend, clicks, conversions and cost per lead by campaign for the last 30 days." (`get_linkedin_performance`)
+2. "Break down last month's LinkedIn spend by job title and by company." (`get_linkedin_performance_by_dimension`)
+3. "How big is an audience of VP Marketing titles at software companies in Germany?" (`search_linkedin_targeting_entities`, `get_linkedin_audience_size`)
+4. "Draft a Sponsored Content campaign for our webinar with a $150 daily budget. Keep it as a draft." (`create_linkedin_campaign_group`, `create_linkedin_campaign`)
+5. "Preview pausing the campaign with the highest cost per lead this month." (`pause_linkedin_campaign`)
 
-- Approval-gated. Every write is a proposal shown in chat before it applies.
-- Dry-run previews on most mutations.
-- Destructive-write second confirmation required.
-- Revocable sessions.
-- Rate-limit aware. LinkedIn's Marketing API is tighter than Google or Meta for some account classes; PaidSync's polling loops build in back-off.
+More in [`examples/prompts.md`](./examples/prompts.md).
 
-## What this surface gives you
+## What it can do
 
-| | PaidSync LinkedIn Ads MCP |
-|---|---|
-| LinkedIn tools | 34 native |
-| Write access | Full, approval-gated |
-| Approval gates on writes | Yes, on every write |
-| Platform scope in same session | 14 platforms |
-| Conversion tracking creation | Yes, `create_linkedin_conversion` |
-| Price | Free $0 (100 tasks), Pro from $99/mo |
+- **Read.** Campaign, creative and campaign group results, breakdowns by job title, company, seniority, industry, country and region, audience size, forecasts, targeting, conversions and lead gen form setup.
+- **Change.** Budgets, bids, targeting and status on campaigns, campaign groups, ads and creatives.
+- **Create.** Campaign groups, campaigns, Sponsored Content ads and creatives (image and video uploads), conversion rules and lead gen forms.
+- **Other platforms.** The same connection reaches 14 platforms and 630+ tools, including Google Ads, Meta, TikTok and GA4. See [PaidSync/paidsync-mcp](https://github.com/PaidSync/paidsync-mcp).
 
-Vendor by vendor comparisons go stale as products ship, so they are kept dated and sourced on the product page rather than here. See [paidsync.ai/linkedin-ads-mcp](https://paidsync.ai/linkedin-ads-mcp).
+## What it cannot do, or does differently
+
+- It counts leads and cost per lead but does not read the leads themselves (names and emails) from lead gen forms.
+- A new campaign starts as a draft, which never serves and never spends, until you choose paused or active.
+- LinkedIn Audience Network and audience expansion are off on new campaigns unless you ask for them.
+- In ChatGPT it reports on LinkedIn. Changes run from Claude and the other MCP clients.
+
+## Checks before changes
+
+These run on the PaidSync server, whatever client you use.
+
+- **Dry run first.** Create tools, and most update tools, return a preview by default (`dry_run`) and change nothing until a second, explicit call.
+- **Confirmation for hard-to-undo moves.** Pauses, enables and removals refuse to run without `confirm_destructive`.
+- **Safe starting state.** New campaigns start paused or as drafts unless you ask for them live.
+- **Your client's approval.** Claude, ChatGPT, Cursor and Codex can each ask before every tool call. Keep that on for tools that change your account. The server checks above are defaults, not locks, and the assistant can make a live change when you ask it to.
+- **Approval cards and Undo** live in the PaidSync web workspace. Over MCP, the approval step is your client's own prompt.
+- **Tokens.** Platform tokens are stored encrypted (AES-256-GCM) in Google Cloud in the United States and deleted when you disconnect.
+
+## Is there an official LinkedIn Ads MCP server?
+
+When PaidSync checked LinkedIn's Marketing API documentation and API change log in September 2026, neither listed an MCP server published by LinkedIn. LinkedIn Ads MCP servers in use, this one included, are built by third parties on the Marketing API. Check LinkedIn's developer documentation for anything newer.
+
+## FAQ
+
+### How do I connect LinkedIn Ads to Claude?
+
+Add PaidSync from the [Claude connector directory](https://claude.ai/directory/connectors/paidsync-mcpp) (or as a custom connector at `https://mcp.paidsync.ai/mcp`), sign in and press Approve. Then ask "Connect my LinkedIn Ads" and sign in on LinkedIn's own screen. Ask "List my LinkedIn ad accounts" to check it.
+
+### Can ChatGPT manage my LinkedIn Ads?
+
+ChatGPT can read LinkedIn results through PaidSync. To create or change LinkedIn campaigns, use Claude, Claude Code, Cursor or Codex with the same PaidSync login.
+
+### What is the best MCP server for LinkedIn Ads?
+
+It depends on the job. Check whether a server can only report or can also create campaigns, whether it previews changes, and whether it covers your other channels. Compare the tool lists against the tasks you actually run.
+
+### Do I need a LinkedIn developer app or Marketing API access?
+
+No. You sign in on LinkedIn's own screen. There is no app to create and no token to paste.
+
+### Is it safe to let an AI change my ads?
+
+You decide how much it can do. Your client (Claude, ChatGPT, Cursor, Codex) can ask before every tool call, and PaidSync previews creates and most updates as a dry run, refuses pauses and removals without an explicit confirmation, and starts new campaigns paused or as drafts. Sign-in to the ad platform happens on the platform's own screen, so PaidSync never sees that password, and you can disconnect at any time. PaidSync is a third party that stores the platform's access tokens (encrypted, United States), so weigh that the way you would any hosted ads tool.
+
+## Where the numbers come from
+
+- LinkedIn tools, 34 (15 read, 17 write): [paidsync.ai/linkedin-ads-mcp](https://paidsync.ai/linkedin-ads-mcp) and [paidsync.ai/capability-matrix.json](https://paidsync.ai/capability-matrix.json).
+- 630+ tools across 14 platforms: the live server count, as shown on [paidsync.ai/linkedin-ads-mcp](https://paidsync.ai/linkedin-ads-mcp).
+
+Checked on 3 December 2026. The catalog changes as tools ship. `paidsync_context` returns the live list, and it wins if this file disagrees.
+
+More setup guides: [Claude Code](https://paidsync.ai/connect/google-ads-to-claude-code), [Cursor](https://paidsync.ai/connect/ads-to-cursor), [Codex](https://paidsync.ai/connect/ads-to-codex). Product page: [paidsync.ai/linkedin-ads-mcp](https://paidsync.ai/linkedin-ads-mcp).
+
+## Get help
+
+- Report a tool bug or ask for a tool: [open an issue](../../issues/new) (see [`CONTRIBUTING.md`](./CONTRIBUTING.md)). Never paste a token or customer data into an issue.
+- Account questions: support@paidsync.ai
+- Plans: [paidsync.ai/pricing](https://paidsync.ai/pricing)
+
+This repository holds docs and client configs. The server itself is hosted by PaidSync, and its source is not published here.
 
 ## License
 
-MIT. See [LICENSE](./LICENSE).
-
-## Links
-
-- Product page: [paidsync.ai/linkedin-ads-mcp](https://paidsync.ai/linkedin-ads-mcp)
-- MCP server overview: [paidsync.ai/mcp-server](https://paidsync.ai/mcp-server)
-- Category guide: [Best MCP for LinkedIn Ads in 2026](https://paidsync.ai/blog/best-mcp-for-linkedin-ads)
-- LinkedIn prompts for Claude: [15 LinkedIn Ads prompts for Claude](https://paidsync.ai/blog/15-linkedin-ads-prompts-for-claude)
-- Support: support@paidsync.ai
-
-Built by [Ahmed Ashraf](https://paidsync.ai/about/ahmed-ashraf), $500M+ in managed ad spend.
+MIT for the contents of this repository. See [LICENSE](./LICENSE).
