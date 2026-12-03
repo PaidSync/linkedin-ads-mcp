@@ -21,9 +21,9 @@ There is no API key in the address and nothing to install or host. Each client s
 
 ### ChatGPT
 
-1. Open the [PaidSync listing in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6a2da571f8f88191a20309aa4d11fdfc), or open Plugins in the ChatGPT sidebar and search `PaidSync`. The developer is Advanced Technology Labs LLC, the company that operates PaidSync.
+1. The PaidSync app is listed in ChatGPT's directory. Open the [PaidSync listing in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6a2da571f8f88191a20309aa4d11fdfc), or open Plugins in the ChatGPT sidebar and search `PaidSync`. The developer is Advanced Technology Labs LLC, the company that operates PaidSync.
 2. Click Install plugin and sign in with your PaidSync login.
-3. If your workspace does not show the directory, turn on Developer mode in ChatGPT settings, add a remote MCP server with the address above and choose OAuth.
+3. To add it as a custom MCP server instead, use ChatGPT on the web ([OpenAI's guide](https://developers.openai.com/api/docs/guides/custom-mcp-server)): open Plugins, select `+`, then Add custom MCP server. Enter a name and the server address above, choose OAuth, review the risk warning, select Create as a plugin, then install the plugin and start a new chat. Workspace permissions can restrict this.
 
 In ChatGPT, PaidSync reports on LinkedIn. LinkedIn changes run from Claude and the other MCP clients.
 
@@ -106,16 +106,18 @@ More in [`examples/prompts.md`](./examples/prompts.md).
 
 These run on the PaidSync server, whatever client you use.
 
-- **Dry run first.** Create tools, and most update tools, return a preview by default (`dry_run`) and change nothing until a second, explicit call.
-- **Confirmation for hard-to-undo moves.** Pauses, enables and removals refuse to run without `confirm_destructive`.
-- **Safe starting state.** New campaigns start paused or as drafts unless you ask for them live.
-- **Your client's approval.** Claude, ChatGPT, Cursor and Codex can each ask before every tool call. Keep that on for tools that change your account. The server checks above are defaults, not locks, and the assistant can make a live change when you ask it to.
+Checks vary by tool. Most campaign creates and updates preview first; some configuration and upload tools apply on the first call.
+
+- **Dry run first.** Most campaign create and update tools return a preview by default (`dry_run`) and change nothing until a second, explicit call. Some Google Analytics, Tag Manager and upload tools have no dry run.
+- **Confirmation for hard-to-undo moves.** On the campaign tools, pauses, enables, removals and budget changes refuse to run without `confirm_destructive`.
+- **Safe starting state.** New Google Ads and Meta campaigns start paused, and new LinkedIn campaigns start as drafts, unless you ask for them live.
+- **Your client's approval.** Claude, ChatGPT, Cursor and Codex can each ask before a tool call. Keep that on for tools that change your account. The server checks above are defaults, not locks, and the assistant can make a live change when you ask it to.
 - **Approval cards and Undo** live in the PaidSync web workspace. Over MCP, the approval step is your client's own prompt.
 - **Tokens.** Platform tokens are stored encrypted (AES-256-GCM) in Google Cloud in the United States and deleted when you disconnect.
 
 ## Is there an official LinkedIn Ads MCP server?
 
-When PaidSync checked LinkedIn's Marketing API documentation and API change log in September 2026, neither listed an MCP server published by LinkedIn. LinkedIn Ads MCP servers in use, this one included, are built by third parties on the Marketing API. Check LinkedIn's developer documentation for anything newer.
+PaidSync found no LinkedIn-published ads MCP server in the Marketing API documentation or change log when it checked in September 2026. PaidSync's server uses the Marketing API. Check LinkedIn's developer documentation for anything newer.
 
 ## FAQ
 
@@ -137,7 +139,7 @@ No. You sign in on LinkedIn's own screen. There is no app to create and no token
 
 ### Is it safe to let an AI change my ads?
 
-You decide how much it can do. Your client (Claude, ChatGPT, Cursor, Codex) can ask before every tool call, and PaidSync previews creates and most updates as a dry run, refuses pauses and removals without an explicit confirmation, and starts new campaigns paused or as drafts. Sign-in to the ad platform happens on the platform's own screen, so PaidSync never sees that password, and you can disconnect at any time. PaidSync is a third party that stores the platform's access tokens (encrypted, United States), so weigh that the way you would any hosted ads tool.
+You decide how much it can do. Your client (Claude, ChatGPT, Cursor, Codex) can ask before a tool call. On PaidSync, checks vary by tool: most campaign creates and updates preview as a dry run first, campaign pauses and removals need an explicit confirmation, and new Google Ads and Meta campaigns start paused (LinkedIn as drafts). Some configuration and upload tools apply on the first call. Sign-in to the ad platform happens on the platform's own screen, so PaidSync never sees that password, and you can disconnect at any time. PaidSync is a third party that stores the platform's access tokens (encrypted, United States), so weigh that the way you would any hosted ads tool.
 
 ## Where the numbers come from
 
