@@ -1,7 +1,7 @@
-# LinkedIn Ads MCP server (hosted)
+# LinkedIn Ads MCP server for Claude, ChatGPT, Cursor and Codex (hosted by PaidSync)
 
 Connect LinkedIn Campaign Manager to Claude, ChatGPT, Cursor, Codex or any MCP client, and let the assistant read your results and make the changes you approve.
-This repo documents PaidSync's hosted LinkedIn Ads MCP server: 34 LinkedIn tools (15 read, 17 write) on one address, `https://mcp.paidsync.ai/mcp`, with no LinkedIn developer app and nothing to host.
+This repo documents PaidSync's hosted LinkedIn Ads MCP server: 34 LinkedIn tools (15 read, 17 write) on one address, `https://mcp.paidsync.ai/mcp`, with no LinkedIn developer app and nothing to host. Free for 100 tasks a month with no card. This repo holds the setup, configs and examples; the server source is not published here.
 
 ## Quickstart
 
@@ -78,6 +78,8 @@ In any chat, ask "Connect my LinkedIn Ads". The assistant replies with a link to
 
 Ready-made config files are in [`examples/`](./examples).
 
+Setup trouble (sign-in loops, a missing account, 0 tools)? See [TROUBLESHOOTING.md](https://github.com/PaidSync/paidsync-mcp/blob/main/TROUBLESHOOTING.md). What each platform needs on its side (Google Ads, Meta, LinkedIn, GA4): [docs/connect-platforms.md](https://github.com/PaidSync/paidsync-mcp/blob/main/docs/connect-platforms.md).
+
 ## Five prompts to try
 
 1. "Show LinkedIn spend, clicks, conversions and cost per lead by campaign for the last 30 days." (`get_linkedin_performance`)
@@ -117,7 +119,7 @@ Checks vary by tool. Most campaign creates and updates preview first; some confi
 
 ## Is there an official LinkedIn Ads MCP server?
 
-PaidSync found no LinkedIn-published ads MCP server in the Marketing API documentation or change log when it checked in September 2026. PaidSync's server uses the Marketing API. Check LinkedIn's developer documentation for anything newer.
+PaidSync found no LinkedIn-published ads MCP server in the Marketing API documentation or change log when it checked in September 2026, and a web search on 11 December 2026 found none either. PaidSync's server uses the Marketing API. Check LinkedIn's developer documentation for anything newer.
 
 ## FAQ
 
@@ -144,9 +146,9 @@ You decide how much it can do. Your client (Claude, ChatGPT, Cursor, Codex) can 
 ## Where the numbers come from
 
 - LinkedIn tools, 34 (15 read, 17 write): [paidsync.ai/linkedin-ads-mcp](https://paidsync.ai/linkedin-ads-mcp) and [paidsync.ai/capability-matrix.json](https://paidsync.ai/capability-matrix.json).
-- 630+ tools across 14 platforms: the live server count, as shown on [paidsync.ai/linkedin-ads-mcp](https://paidsync.ai/linkedin-ads-mcp).
+- 630+ tools across 14 platforms: tools that call an ad or analytics platform's API, from [paidsync.ai/capability-matrix.json](https://paidsync.ai/capability-matrix.json) (636 on 11 December 2026). The server's own catalog also holds account, helper and cross-platform tools, so `paidsync_context` lists more.
 
-Checked on 3 December 2026. The catalog changes as tools ship. `paidsync_context` returns the live list, and it wins if this file disagrees.
+Checked on 11 December 2026. The catalog changes as tools ship. `paidsync_context` returns the live list, and it wins if this file disagrees.
 
 More setup guides: [Claude Code](https://paidsync.ai/connect/google-ads-to-claude-code), [Cursor](https://paidsync.ai/connect/ads-to-cursor), [Codex](https://paidsync.ai/connect/ads-to-codex). Product page: [paidsync.ai/linkedin-ads-mcp](https://paidsync.ai/linkedin-ads-mcp).
 
