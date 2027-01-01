@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "paidsync-linkedin-ads": {
+      "url": "https://mcp.paidsync.ai/mcp/linkedin-ads",
+      "transport": "http"
+    }
+  }
+}

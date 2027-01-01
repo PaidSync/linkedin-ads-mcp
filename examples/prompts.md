@@ -1,8 +1,6 @@
 # LinkedIn Ads prompts
 
-Paste these into Claude, ChatGPT, Cursor, Codex or any MCP client once PaidSync is connected.
-
-Most prompts below that change something preview first and wait for your confirmation. Checks vary by tool: some configuration and upload tools apply on the first call, so read the tool's notes before you approve.
+Paste these into Claude, Claude Code, Cursor, Codex or any MCP client once the LinkedIn Ads address of PaidSync is connected. In ChatGPT this address lists reports and few or no change tools.
 
 ## 1. Campaign results
 
@@ -39,10 +37,10 @@ Tools: `search_linkedin_targeting_entities`, `get_linkedin_audience_size`
 ## 5. Draft a campaign
 
 ```
-Draft a Sponsored Content campaign for our webinar with a $150 daily budget. Keep it as a draft.
+Draft a Sponsored Content campaign for our webinar with a $150 daily budget, for marketing directors in Germany. Keep it as a draft.
 ```
 
-Tools: `create_linkedin_campaign_group`, `create_linkedin_campaign`
+Tools: `search_linkedin_targeting_entities`, `create_linkedin_campaign_group`, `create_linkedin_campaign`
 
 ## 6. Forecast
 
@@ -58,12 +56,12 @@ Tools: `get_linkedin_campaign_forecast`
 Preview pausing the campaign with the highest cost per lead this month. Do not apply yet.
 ```
 
-Tools: `pause_linkedin_campaign`
+Tools: `get_linkedin_performance`, `pause_linkedin_campaign`
 
 ## 8. Conversions
 
 ```
-Which conversions are attached to my campaigns? Add the demo request conversion to the webinar campaign.
+List my conversion rules, then preview adding the demo request conversion to the webinar campaign.
 ```
 
 Tools: `list_linkedin_conversions`, `add_linkedin_campaign_conversions`
@@ -71,7 +69,7 @@ Tools: `list_linkedin_conversions`, `add_linkedin_campaign_conversions`
 ## 9. Lead gen forms
 
 ```
-List my lead gen forms and which campaigns use them.
+List my lead gen forms with their status and number of questions.
 ```
 
 Tools: `list_linkedin_lead_forms`
@@ -84,4 +82,4 @@ List my LinkedIn ad accounts and switch to the agency client account.
 
 Tools: `list_linkedin_ad_accounts`, `set_linkedin_ad_account`
 
-Tool names come from the PaidSync tool pages on paidsync.ai. `paidsync_context` returns the live catalog.
+Every tool named here is described in [docs/tools.md](../docs/tools.md).
