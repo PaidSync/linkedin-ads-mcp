@@ -22,7 +22,7 @@ More in [examples/prompts.md](./examples/prompts.md).
 ## What it can do
 
 - **Read.** Campaign and ad results, breakdowns by job title, company, seniority, industry, country and region, audience size, forecasts, targeting, conversion rules, matched audiences, company Page posts and statistics, and lead gen form setup.
-- **Change.** Budgets, bids, targeting, dates and status on campaigns and campaign groups, and the text, button, destination or status of ads.
+- **Change.** Budgets, bids, targeting, dates and status on campaigns and campaign groups, and the intro text, button or status of ads.
 - **Create.** Campaign groups, campaigns, single image, video and text ads, ads from an existing post, conversion rules and lead gen forms.
 - **Accounts.** `list_linkedin_ad_accounts` shows the ad accounts your login can open and `set_linkedin_ad_account` picks one.
 
@@ -33,9 +33,10 @@ More in [examples/prompts.md](./examples/prompts.md).
 - New campaigns and ads start as drafts, which never serve and never spend, unless you ask for another status.
 - Campaigns need targeting set when they are created. LinkedIn Audience Network and audience expansion are off on new campaigns unless you ask for them.
 - New ads can be single image, video or text only.
-- An ad's headline, image or video cannot be changed once the ad exists; that is LinkedIn's rule. Build a new ad instead.
+- An ad's headline, image or video cannot be changed once the ad exists, and neither can the destination of a single image ad; that is LinkedIn's rule. Build a new ad instead.
 - Company Page statistics need the Page role Administrator. Page posts need Administrator, Content Admin or Sponsored Content Poster.
-- Uploading an image or video has no preview, and no tool deletes or archives a campaign.
+- Uploading an image or video has no preview.
+- Campaigns and campaign groups can be archived (`update_linkedin_campaign`, `update_linkedin_campaign_group`), not deleted.
 
 ## Checks before changes
 

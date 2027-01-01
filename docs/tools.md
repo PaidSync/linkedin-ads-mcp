@@ -33,7 +33,7 @@ Kind: `read` changes nothing. `change` writes to the platform. `connection` sign
 | --- | --- | --- | --- |
 | `list_linkedin_campaigns` | read |  | Lists campaigns with status, objective, budget and cost type. |
 | `create_linkedin_campaign` | change | yes | Creates a campaign, as a draft by default. |
-| `update_linkedin_campaign` | change | yes | Changes a campaign's name, status, dates, budget, bid or ad rotation. |
+| `update_linkedin_campaign` | change | yes | Changes a campaign's name, status (archived and canceled included), dates, budget, bid or ad rotation. |
 | `pause_linkedin_campaign` | change | yes | Pauses a campaign. |
 | `enable_linkedin_campaign` | change | yes | Turns a campaign on. |
 | `list_linkedin_campaign_groups` | read |  | Lists campaign groups. |

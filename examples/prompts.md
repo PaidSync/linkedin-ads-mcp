@@ -1,6 +1,6 @@
 # LinkedIn Ads prompts
 
-Paste these into Claude, Claude Code, Cursor, Codex or any MCP client once the LinkedIn Ads address of PaidSync is connected. In ChatGPT this address lists reports and few or no change tools.
+Paste these into Claude, Claude Code, Cursor, Codex or any MCP client once the LinkedIn Ads address of PaidSync is connected. In ChatGPT this address lists reports and no change tools.
 
 ## 1. Campaign results
 
