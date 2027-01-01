@@ -42,7 +42,7 @@ Ten prompts to paste, these included: [examples/prompts.md](./examples/prompts.m
 
 What happens on the server before LinkedIn receives a change. An explicit request for a live campaign is carried out.
 
-- **First a preview.** `dry_run` is on by default in 14 of the 17 change tools: they show what LinkedIn would receive and stop. A second call applies it. The three that work at once are the uploads (`upload_linkedin_image`, `upload_linkedin_video`, `create_linkedin_image_upload_url`).
+- **First a preview.** `dry_run` is on by default in 14 of the 17 change tools: they show what LinkedIn would receive and stop. A call with `dry_run` set to false applies it. The three that work at once are the uploads (`upload_linkedin_image`, `upload_linkedin_video`, `create_linkedin_image_upload_url`).
 - **Then a confirmation** for the switch: without `confirm_destructive` the server refuses to pause or enable a campaign.
 - **Drafts.** What you create waits as a draft unless you name another status.
 - **A second look in your client.** Set Claude, Cursor or Codex to ask before tools that write.

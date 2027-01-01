@@ -6,7 +6,7 @@ Address: `https://mcp.paidsync.ai/mcp/linkedin-ads`
 
 These are the tools of the live server on 1 January 2027. In ChatGPT you see 21 of them: the ones that read and the connection. If your client shows a different list, go with the client.
 
-How to read the tables. A `read` tool leaves LinkedIn as it is. A `change` tool writes to Campaign Manager. A `connection` tool looks after the sign-in, the chosen ad account and problem reports to PaidSync. `yes` under Preview first: you see the planned change, and LinkedIn gets it only with the next call.
+How to read the tables. A `read` tool leaves LinkedIn as it is. A `change` tool writes to Campaign Manager. A `connection` tool looks after the sign-in, the chosen ad account and problem reports to PaidSync. `yes` under Preview first: you see the planned change by default, and LinkedIn gets it only from a call that asks to apply.
 
 ## Connection and accounts
 
