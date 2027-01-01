@@ -4,19 +4,19 @@ Address: `https://mcp.paidsync.ai/mcp/linkedin-ads`
 
 38 tools: 18 read, 17 change something in LinkedIn Ads, 3 handle the connection to PaidSync. 14 of the 17 change tools show a preview first.
 
-Counted on 1 January 2027 from the server version that was live that day. ChatGPT gets a shorter list (21 tools). The list your client shows is the live one and wins if this page disagrees.
+These are the tools of the live server on 1 January 2027. In ChatGPT you see 21 of them: the ones that read and the connection. If your client shows a different list, go with the client.
 
-Kind: `read` changes nothing. `change` writes to the platform. `connection` signs in, picks the account or reports a problem to PaidSync. Preview first: `yes` means the tool shows what it would do and sends nothing until it is called again to apply.
+How to read the tables. A `read` tool leaves LinkedIn as it is. A `change` tool writes to Campaign Manager. A `connection` tool looks after the sign-in, the chosen ad account and problem reports to PaidSync. `yes` under Preview first: you see the planned change, and LinkedIn gets it only with the next call.
 
 ## Connection and accounts
 
 | Tool | Kind | Preview first | What it does |
 | --- | --- | --- | --- |
-| `connect_platform` | connection |  | Returns a sign-in link to connect LinkedIn Ads to PaidSync. |
+| `connect_platform` | connection |  | Gives you the link that connects LinkedIn Ads to PaidSync. |
 | `linkedin_auth_status` | read |  | Shows whether LinkedIn is connected, with which login, and when the sign-in expires. |
-| `set_linkedin_ad_account` | connection |  | Chooses the ad account later calls work on. |
-| `list_linkedin_ad_accounts` | read |  | Lists the ad accounts your connected logins can open. |
-| `paidsync_report_issue` | connection |  | Sends PaidSync a short description of a problem; changes nothing in LinkedIn. |
+| `set_linkedin_ad_account` | connection |  | Switches to one of your ad accounts. |
+| `list_linkedin_ad_accounts` | read |  | Lists the ad accounts open to the LinkedIn logins you connected. |
+| `paidsync_report_issue` | connection |  | Tells PaidSync about a problem in a few words. LinkedIn is not touched. |
 
 ## Reports
 
