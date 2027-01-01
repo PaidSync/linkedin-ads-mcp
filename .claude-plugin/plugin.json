@@ -1,0 +1,23 @@
+{
+  "name": "paidsync-linkedin-ads",
+  "displayName": "LinkedIn Ads MCP by PaidSync.ai",
+  "version": "1.0.0",
+  "description": "Brings LinkedIn Campaign Manager into Claude Code: results by job title, company or seniority, audience sizes, forecasts and lead forms, with new campaigns and ads created as drafts unless you say otherwise.",
+  "author": {
+    "name": "PaidSync",
+    "email": "support@paidsync.ai",
+    "url": "https://paidsync.ai"
+  },
+  "homepage": "https://paidsync.ai/linkedin-ads-mcp",
+  "repository": "https://github.com/PaidSync/linkedin-ads-mcp",
+  "license": "MIT",
+  "keywords": [
+    "linkedin-ads",
+    "b2b-marketing",
+    "campaign-manager",
+    "lead-gen-forms",
+    "sponsored-content",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://paidsync.ai/privacy"
+}

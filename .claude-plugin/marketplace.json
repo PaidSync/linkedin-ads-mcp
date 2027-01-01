@@ -1,0 +1,17 @@
+{
+  "name": "paidsync-linkedin-ads-mcp",
+  "description": "LinkedIn Campaign Manager for Claude Code through the LinkedIn address of the server PaidSync.ai hosts.",
+  "owner": {
+    "name": "PaidSync",
+    "email": "support@paidsync.ai",
+    "url": "https://paidsync.ai"
+  },
+  "plugins": [
+    {
+      "name": "paidsync-linkedin-ads",
+      "source": "./",
+      "description": "Brings LinkedIn Campaign Manager into Claude Code: results by job title, company or seniority, audience sizes, forecasts and lead forms, with new campaigns and ads created as drafts unless you say otherwise.",
+      "category": "marketing"
+    }
+  ]
+}

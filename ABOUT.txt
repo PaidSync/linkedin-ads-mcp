@@ -1,0 +1,8 @@
+About:
+LinkedIn Ads MCP server hosted by PaidSync.ai. 38 tools for Claude, Cursor and Codex: results by job title and company, audience size, draft campaigns. Read only in ChatGPT.
+
+Topics:
+linkedin-ads, linkedin-ads-mcp, linkedin-marketing-api, b2b-marketing, mcp, mcp-server, model-context-protocol, ai-agents, paidsync, claude, claude-code, chatgpt, codex, cursor, gemini, gemini-cli-extension
+
+Homepage:
+https://paidsync.ai/linkedin-ads-mcp?utm_source=github&utm_medium=repo&utm_campaign=linkedin-ads-mcp

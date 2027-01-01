@@ -1,12 +1,18 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
-  "name": "ai.paidsync/linkedin-ads-mcp",
-  "description": "Run LinkedIn Ads from any AI assistant. 34 LinkedIn tools, drafts first, changes with dry run.",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.paidsync/linkedin-ads",
+  "title": "LinkedIn Ads by PaidSync.ai",
+  "description": "Read LinkedIn Ads results by job title or company; create campaigns and ads, as drafts by default.",
   "version": "1.0.0",
+  "websiteUrl": "https://paidsync.ai/linkedin-ads-mcp",
+  "repository": {
+    "url": "https://github.com/PaidSync/linkedin-ads-mcp",
+    "source": "github"
+  },
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.paidsync.ai/mcp"
+      "url": "https://mcp.paidsync.ai/mcp/linkedin-ads"
     }
   ]
 }
